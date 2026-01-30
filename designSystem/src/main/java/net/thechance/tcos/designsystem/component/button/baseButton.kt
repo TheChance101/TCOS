@@ -2,6 +2,7 @@ package net.thechance.tcos.designsystem.component.button
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,8 @@ internal fun BaseButton(
     caption: String? = null,
     isLoading: Boolean = false,
     isEnabled: Boolean = true,
+    hasBorder: Boolean = false,
+    borderColor: Color = Theme.color.shadeQuaternary,
     containerColor: Color = Theme.color.primary,
     disableContainerColor: Color = Theme.color.disable,
     contentColor: Color = Theme.color.onPrimary,
@@ -41,12 +44,18 @@ internal fun BaseButton(
     val backgroundColor = if (isEnabled) containerColor else disableContainerColor
     val textAndIconColor = if (isEnabled) contentColor else disableContentColor
     val hasContentSpacing = icon != null && caption != null
+    val outlineColor = if (!hasBorder) Color.Transparent else if (isEnabled) borderColor else Theme.color.disable
+    val isClickable = isEnabled && !isLoading
 
     Row(
         modifier = modifier
             .height(Theme.size.large)
             .clip(Theme.corners.xLarge)
             .background(backgroundColor)
+            .border(width = 1.dp, color = outlineColor, shape = Theme.corners.xLarge)
+            .clickable(isClickable){
+                onClick()
+            }
             .padding(
                 vertical = Theme.space.medium,
                 horizontal = Theme.space.huge
@@ -64,14 +73,17 @@ internal fun BaseButton(
         if (hasContentSpacing){
             Spacer(Modifier.width(Theme.space.medium))
         }
-        icon?.let {
-            Image(
-                painter = it,
-                contentDescription = "button icon",
-                colorFilter = ColorFilter.tint(textAndIconColor)
-            )
+        if (isLoading) {
+            loading?.invoke()
+        } else {
+            icon?.let {
+                Image(
+                    painter = it,
+                    contentDescription = "button icon",
+                    colorFilter = ColorFilter.tint(textAndIconColor)
+                )
+            }
         }
-
     }
 }
 
@@ -81,7 +93,7 @@ private fun NormalPreview(){
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BaseButton(
             onClick = {},
-            caption = "Add"
+            caption = "Add",
         )
         BaseButton(
             onClick = {},

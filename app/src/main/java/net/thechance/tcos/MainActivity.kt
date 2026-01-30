@@ -31,7 +31,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     BasicText(
         text = "Hello $name!",
         modifier = modifier.background(Theme.color.background),
-        style = TextStyle(
+        style = Theme.typography.sectionTitle.copy(
             color = Theme.color.primary
         )
     )

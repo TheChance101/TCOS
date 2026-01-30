@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "TCOS"
 include(":app")
+include(":designSystem")

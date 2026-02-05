@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,15 +15,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.thechance.tcos.designsystem.theme.TCOSTheme
 import net.thechance.tcos.designsystem.theme.Theme
-import net.thechance.tcos.designsystem.vectors.checkMark
+import net.thechance.tcos.designsystem.vectors.CheckMark
+import net.thechance.tcos.designsystem.vectors.Indeterminate
 
 @Composable
 fun CheckBox(
-    isChecked: Boolean,
+    status: CheckBoxStatus,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isEnabled: Boolean = true,
@@ -40,7 +42,7 @@ fun CheckBox(
 ){
     val borderColor = if (!isEnabled) {
         borderColorDisabled
-    } else if (isChecked) {
+    } else if (status != CheckBoxStatus.UN_CHECKED) {
         borderColorChecked
     } else {
         borderColorUnChecked
@@ -48,7 +50,7 @@ fun CheckBox(
 
     val containerColor = if (!isEnabled) {
         containerColorDisabled
-    } else if (isChecked) {
+    } else if (status != CheckBoxStatus.UN_CHECKED) {
         containerColorChecked
     } else {
         containerColorUnChecked
@@ -56,10 +58,16 @@ fun CheckBox(
 
     val iconColor = if (!isEnabled) {
         iconColorDisabled
-    } else if (isChecked) {
+    } else if (status != CheckBoxStatus.UN_CHECKED) {
         iconColorChecked
     } else {
         iconColorUnChecked
+    }
+
+    val icon: ImageVector? = when(status){
+        CheckBoxStatus.CHECKED -> CheckMark
+        CheckBoxStatus.UN_CHECKED -> null
+        CheckBoxStatus.INDETERMINATE -> Indeterminate
     }
 
     Box(
@@ -74,11 +82,15 @@ fun CheckBox(
             .clickable(enabled = isEnabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ){
-        Box(
-            modifier = Modifier.size(Theme.size.mini)
-                .clip(Theme.corners.xSmall)
-                .background(iconColor)
-        )
+        icon?.let {
+            Image(
+                imageVector = icon,
+                contentDescription = "${status.name} icon",
+                colorFilter = ColorFilter.tint(iconColor),
+                modifier = Modifier.size(Theme.size.mini)
+            )
+        }
+
     }
 }
 
@@ -86,10 +98,16 @@ fun CheckBox(
 @Composable
 private fun CheckBoxPreview(){
     TCOSTheme {
-        var isChecked: Boolean by remember { mutableStateOf(false) }
+        var checkBoxStatus: CheckBoxStatus by remember { mutableStateOf(CheckBoxStatus.UN_CHECKED) }
         CheckBox(
-            isChecked = isChecked,
-            onClick = { isChecked = !isChecked }
+            status = checkBoxStatus,
+            onClick = {
+                checkBoxStatus = if(checkBoxStatus == CheckBoxStatus.CHECKED){
+                    CheckBoxStatus.UN_CHECKED
+                } else {
+                    CheckBoxStatus.CHECKED
+                }
+            },
         )
     }
 }

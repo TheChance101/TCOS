@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val Profile: ImageVector
+internal val Profile: ImageVector
     get() {
         if (_Profile != null) {
             return _Profile!!
@@ -73,7 +73,7 @@ val Profile: ImageVector
 @Suppress("ObjectPropertyName")
 private var _Profile: ImageVector? = null
 
-val ProfileFilled: ImageVector
+internal val ProfileFilled: ImageVector
     get() {
         if (_ProfileFilled != null) {
             return _ProfileFilled!!

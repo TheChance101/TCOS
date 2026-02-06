@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val Chat: ImageVector
+internal val Chat: ImageVector
     get() {
         if (_Chat != null) {
             return _Chat!!
@@ -73,7 +73,7 @@ val Chat: ImageVector
 private var _Chat: ImageVector? = null
 
 
-val ChatFilled: ImageVector
+internal val ChatFilled: ImageVector
     get() {
         if (_ChatFilled != null) {
             return _ChatFilled!!

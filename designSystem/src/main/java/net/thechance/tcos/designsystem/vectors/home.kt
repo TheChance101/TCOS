@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val Home: ImageVector
+internal val Home: ImageVector
     get() {
         if (_Home != null) {
             return _Home!!
@@ -88,7 +88,7 @@ val Home: ImageVector
 @Suppress("ObjectPropertyName")
 private var _Home: ImageVector? = null
 
-val HomeFilled: ImageVector
+internal val HomeFilled: ImageVector
     get() {
         if (_HomeFilled != null) {
             return _HomeFilled!!

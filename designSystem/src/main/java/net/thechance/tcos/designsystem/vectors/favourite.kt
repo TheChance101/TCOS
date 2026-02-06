@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val Favourite: ImageVector
+internal val Favourite: ImageVector
     get() {
         if (_Favourite != null) {
             return _Favourite!!
@@ -57,7 +57,7 @@ val Favourite: ImageVector
 private var _Favourite: ImageVector? = null
 
 
-val FavouriteFilled: ImageVector
+internal val FavouriteFilled: ImageVector
     get() {
         if (_FavouriteFilled != null) {
             return _FavouriteFilled!!

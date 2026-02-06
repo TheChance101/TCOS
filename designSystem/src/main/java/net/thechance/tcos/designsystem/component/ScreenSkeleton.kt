@@ -3,10 +3,14 @@ package net.thechance.tcos.designsystem.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,8 +43,9 @@ fun ScreenSkeleton(
     content: @Composable () -> Unit,
 ){
     Box(
-        Modifier.fillMaxSize()
+        Modifier
             .background(Theme.color.background)
+            .padding(WindowInsets.systemBars.asPaddingValues())
     ){
         Column(Modifier.fillMaxSize()) {
             topBar()

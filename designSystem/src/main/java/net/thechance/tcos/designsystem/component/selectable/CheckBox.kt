@@ -14,7 +14,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,38 +29,30 @@ fun CheckBox(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isEnabled: Boolean = true,
-    borderColorChecked: Color = Theme.color.primary,
-    borderColorUnChecked: Color = Theme.color.shadeTertiary,
-    borderColorDisabled: Color = Theme.color.disable,
-    containerColorChecked: Color = Theme.color.primary,
-    containerColorUnChecked: Color = Theme.color.background,
-    containerColorDisabled: Color = Theme.color.disable,
-    iconColorChecked: Color = Theme.color.onPrimary,
-    iconColorUnChecked: Color = Color.Transparent,
-    iconColorDisabled: Color = Theme.color.onDisable,
+    colors: CheckBoxColors = defaultCheckBoxColors()
 ){
     val borderColor = if (!isEnabled) {
-        borderColorDisabled
+        colors.borderDisabled
     } else if (status != CheckBoxStatus.UN_CHECKED) {
-        borderColorChecked
+        colors.borderChecked
     } else {
-        borderColorUnChecked
+        colors.borderUnChecked
     }
 
     val containerColor = if (!isEnabled) {
-        containerColorDisabled
+        colors.containerDisabled
     } else if (status != CheckBoxStatus.UN_CHECKED) {
-        containerColorChecked
+        colors.containerChecked
     } else {
-        containerColorUnChecked
+        colors.containerUnChecked
     }
 
     val iconColor = if (!isEnabled) {
-        iconColorDisabled
+        colors.iconDisabled
     } else if (status != CheckBoxStatus.UN_CHECKED) {
-        iconColorChecked
+        colors.iconChecked
     } else {
-        iconColorUnChecked
+        colors.iconUnChecked
     }
 
     val icon: ImageVector? = when(status){

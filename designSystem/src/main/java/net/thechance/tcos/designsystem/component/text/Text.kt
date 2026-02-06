@@ -47,14 +47,13 @@ fun SectionTitle(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.sectionTitle.copy(
-            color = color
-        )
+        style = Theme.typography.sectionTitle,
+        color = color
     )
 }
 
 @Composable
-fun CardTitleTitle(
+fun CardTitleText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = Theme.color.shadePrimary
@@ -62,9 +61,8 @@ fun CardTitleTitle(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.cardTitle.copy(
-            color = color
-        )
+        style = Theme.typography.cardTitle,
+        color = color
     )
 }
 
@@ -77,9 +75,8 @@ fun SubTitleTitle(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.subtitle.copy(
-            color = color
-        )
+        style = Theme.typography.subtitle,
+        color = color
     )
 }
 
@@ -92,9 +89,8 @@ fun TextContentPrimary(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.contentPrimary.copy(
-            color = color
-        )
+        style = Theme.typography.contentPrimary,
+        color = color
     )
 }
 
@@ -107,9 +103,8 @@ fun TextContentSecondary(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.contentSecondary.copy(
-            color = color
-        )
+        style = Theme.typography.contentSecondary,
+        color = color
     )
 }
 
@@ -122,9 +117,8 @@ fun TextSupportContent(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.supportingContent.copy(
-            color = color
-        )
+        style = Theme.typography.supportingContent,
+        color = color
     )
 }
 
@@ -137,9 +131,8 @@ fun Caption(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.caption.copy(
-            color = color
-        )
+        style = Theme.typography.caption,
+        color = color
     )
 }
 
@@ -152,9 +145,8 @@ fun Label(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.label.copy(
-            color = color
-        )
+        style = Theme.typography.label,
+        color = color
     )
 }
 
@@ -167,8 +159,7 @@ fun Hint(
     Text(
         text = text,
         modifier = modifier,
-        style = Theme.typography.hint.copy(
-            color = color
-        )
+        style = Theme.typography.hint,
+        color = color
     )
 }

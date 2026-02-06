@@ -67,7 +67,7 @@ fun CardTitleText(
 }
 
 @Composable
-fun SubTitleTitle(
+fun SubTitleText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = Theme.color.shadeSecondary

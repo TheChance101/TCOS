@@ -20,8 +20,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import net.thechance.tcos.designsystem.baseToken.ColorPalette
 import net.thechance.tcos.designsystem.component.text.Hint
 import net.thechance.tcos.designsystem.theme.TCOSTheme
 import net.thechance.tcos.designsystem.theme.Theme
@@ -44,6 +49,14 @@ fun BottomNavigationBar(
     Row(
         modifier = modifier.fillMaxWidth()
             .height(Theme.size.massive)
+            .dropShadow(
+                shape = Theme.corners.notRounded,
+                shadow = Shadow(
+                    radius = 12.dp,
+                    offset = DpOffset(x = 0.dp, y = -4.dp),
+                    color = ColorPalette.black.copy(alpha = 0.08f)
+                )
+            )
             .background(Theme.color.container)
             .padding(
                 vertical = Theme.space.large,
@@ -122,9 +135,13 @@ private fun BottomNavigationBarPreview() {
         ))
     }
     TCOSTheme {
-        BottomNavigationBar(
-            tabs = tabs,
-            onTabChange = {}
-        )
+        Column(
+            Modifier.background(Theme.color.background).padding(top = 100.dp)
+        ) {
+            BottomNavigationBar(
+                tabs = tabs,
+                onTabChange = {}
+            )
+        }
     }
 }

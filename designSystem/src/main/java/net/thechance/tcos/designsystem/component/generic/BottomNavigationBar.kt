@@ -1,5 +1,8 @@
 package net.thechance.tcos.designsystem.component.generic
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -82,7 +85,11 @@ private fun RowScope.TabItem(
     isSelected: Boolean,
     onClick: () -> Unit,
 ){
-    val contentColor = if (isSelected) Theme.color.primary else Theme.color.shadeSecondary
+
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) Theme.color.primary else Theme.color.shadeSecondary
+    )
+
     Column(
         modifier = Modifier.fillMaxHeight()
             .weight(1f)
@@ -91,13 +98,27 @@ private fun RowScope.TabItem(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
-            imageVector = if (isSelected) tab.selectedIcon else tab.icon,
-            contentDescription = "${tab.name} tab icon",
-            modifier = Modifier.size(Theme.size.small),
-            colorFilter = ColorFilter.tint(contentColor)
-        )
-        if (isSelected) {
+        Crossfade(isSelected) { isTabSelected ->
+            if (isTabSelected){
+                Image(
+                    imageVector = tab.selectedIcon,
+                    contentDescription = "${tab.name} tab icon",
+                    modifier = Modifier.size(Theme.size.small),
+                    colorFilter = ColorFilter.tint(contentColor)
+                )
+            } else {
+                Image(
+                    imageVector = tab.icon,
+                    contentDescription = "${tab.name} tab icon",
+                    modifier = Modifier.size(Theme.size.small),
+                    colorFilter = ColorFilter.tint(contentColor)
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = isSelected,
+        ) {
             Hint(
                 text = tab.name,
                 color = contentColor

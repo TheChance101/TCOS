@@ -1,8 +1,8 @@
 package net.thechance.tcos.designsystem.component.button
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,11 +13,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -40,19 +45,38 @@ internal fun BaseButton(
     disableContainerColor: Color = Theme.color.disable,
     contentColor: Color = Theme.color.onPrimary,
     disableContentColor: Color = Theme.color.onDisable
-){
-    val backgroundColor = if (isEnabled) containerColor else disableContainerColor
-    val textAndIconColor = if (isEnabled) contentColor else disableContentColor
-    val hasContentSpacing = icon != null && caption != null
-    val outlineColor = if (!hasBorder) Color.Transparent else if (isEnabled) borderColor else Theme.color.disable
+) {
+    val enableTransition = updateTransition(
+        targetState = isEnabled,
+        label = "enable state animation"
+    )
+
+    val backgroundColor by enableTransition.animateColor { enabled ->
+        if (enabled) containerColor else disableContainerColor
+    }
+    val textAndIconColor by enableTransition.animateColor { enabled ->
+        if (enabled) contentColor else disableContentColor
+    }
+
+    val outlineColor by enableTransition.animateColor { enabled ->
+        if (!hasBorder) Color.Transparent else if (enabled) borderColor else Theme.color.disable
+    }
+
     val isClickable = isEnabled && !isLoading
+    val hasContentSpacing = icon != null && caption != null
 
     Row(
         modifier = modifier
             .height(Theme.size.large)
             .clip(Theme.corners.xLarge)
-            .background(backgroundColor)
-            .border(width = 1.dp, color = outlineColor, shape = Theme.corners.xLarge)
+            .drawBehind{
+                drawRect(backgroundColor)
+                drawRoundRect(
+                    color = outlineColor,
+                    cornerRadius = CornerRadius(16.dp.toPx()),
+                    style = Stroke(width = 4.dp.toPx())
+                )
+            }
             .clickable(isClickable){
                 onClick()
             }
@@ -65,9 +89,10 @@ internal fun BaseButton(
         caption?.let {
             BasicText(
                 text = it,
-                style = Theme.typography.label.copy(
-                    color = textAndIconColor
-                )
+                style = Theme.typography.label,
+                modifier = modifier.graphicsLayer {
+                    colorFilter = ColorFilter.tint(textAndIconColor)
+                }
             )
         }
         if (hasContentSpacing){
@@ -80,7 +105,9 @@ internal fun BaseButton(
                 Image(
                     painter = it,
                     contentDescription = "button icon",
-                    colorFilter = ColorFilter.tint(textAndIconColor)
+                    modifier = Modifier.graphicsLayer {
+                        colorFilter = ColorFilter.tint(textAndIconColor)
+                    }
                 )
             }
         }

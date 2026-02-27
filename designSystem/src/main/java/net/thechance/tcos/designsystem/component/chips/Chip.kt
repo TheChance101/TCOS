@@ -1,5 +1,8 @@
 package net.thechance.tcos.designsystem.component.chips
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,7 +23,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.thechance.tcos.designsystem.R
 import net.thechance.tcos.designsystem.theme.TCOSTheme
@@ -37,9 +40,23 @@ fun Chip(
     contentColor: Color = Theme.color.shadeSecondary,
     selectedContentColor: Color = Theme.color.onPrimary
 ){
-    val backgroundColor: Color = if (isSelected) selectedContainerColor else  containerColor
-    val textAndIconColor: Color = if (isSelected) selectedContentColor else  contentColor
-    val horizontalSpacing: Dp = if (isSelected) Theme.space.huge else Theme.space.medium
+
+    val selectionTransition = updateTransition(
+        targetState = isSelected,
+        label = "selection state animation"
+    )
+
+    val backgroundColor by selectionTransition.animateColor() { selected ->
+        if (selected) selectedContainerColor else containerColor
+    }
+
+    val textAndIconColor by selectionTransition.animateColor() { selected ->
+        if (selected) selectedContentColor else contentColor
+    }
+
+    val horizontalSpacing by selectionTransition.animateDp { selected ->
+        if (selected) Theme.space.huge else Theme.space.medium
+    }
 
     Row(
         modifier = modifier.clip(Theme.corners.fullRounded)
@@ -47,8 +64,7 @@ fun Chip(
             .background(backgroundColor)
             .clickable(enabled = onClick != null){ onClick?.invoke() }
             .padding(horizontal = horizontalSpacing),
-        verticalAlignment = Alignment.CenterVertically
-        ,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText(
             text = caption,

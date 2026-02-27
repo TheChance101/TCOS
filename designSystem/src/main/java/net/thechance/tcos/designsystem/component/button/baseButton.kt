@@ -74,7 +74,7 @@ internal fun BaseButton(
                 drawRoundRect(
                     color = outlineColor,
                     cornerRadius = CornerRadius(16.dp.toPx()),
-                    style = Stroke(width = 4.dp.toPx())
+                    style = Stroke(width = 1.dp.toPx())
                 )
             }
             .clickable(isClickable){

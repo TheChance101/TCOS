@@ -57,6 +57,7 @@ data class HomeScreenState(
     )
 
     data class Plant(
+        val id: Int,
         val name: String,
         @DrawableRes val imageResource: Int,
         val placeType: String,

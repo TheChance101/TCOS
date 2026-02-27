@@ -1,5 +1,6 @@
 package net.thechance.tcos.home
 
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -106,7 +107,10 @@ private fun HomeContent(
                 }
             }
 
-            items(state.plants){ plant ->
+            items(
+                items = state.plants,
+                key = { it.id }
+            ) { plant ->
                 CardItem(
                     image = painterResource(plant.imageResource),
                     title = plant.name,
@@ -114,7 +118,8 @@ private fun HomeContent(
                     tag1Text = plant.requiredTemperature,
                     tag1Icon = rememberVectorPainter(PlantTemp),
                     tag2Text = plant.requiredWaterAmount,
-                    tag2Icon = rememberVectorPainter(WaterDrop)
+                    tag2Icon = rememberVectorPainter(WaterDrop),
+                    modifier = Modifier.animateItem()
                 )
             }
         }

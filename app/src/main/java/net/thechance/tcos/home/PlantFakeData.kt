@@ -12,6 +12,7 @@ fun getPlants(filterKeyword: String): List<HomeScreenState.Plant> {
 
 private val allPlants: List<HomeScreenState.Plant> = listOf(
     HomeScreenState.Plant(
+        id = 1,
         name = "Lemon Tree",
         placeType = "Out door",
         imageResource = R.drawable.lemon,
@@ -19,6 +20,7 @@ private val allPlants: List<HomeScreenState.Plant> = listOf(
         requiredWaterAmount = "12 L",
     ),
     HomeScreenState.Plant(
+        id = 2,
         name = "Jasmine",
         placeType = "Out door",
         imageResource = R.drawable.jasmine,
@@ -26,6 +28,7 @@ private val allPlants: List<HomeScreenState.Plant> = listOf(
         requiredWaterAmount = "1.5 L",
     ),
     HomeScreenState.Plant(
+        id = 3,
         name = "Mint",
         placeType = "Out door",
         imageResource = R.drawable.mint,
@@ -33,6 +36,7 @@ private val allPlants: List<HomeScreenState.Plant> = listOf(
         requiredWaterAmount = "4 L",
     ),
     HomeScreenState.Plant(
+        id = 4,
         name = "Succulents Mix",
         placeType = "Balcony",
         imageResource = R.drawable.succulents_mix,
@@ -40,6 +44,7 @@ private val allPlants: List<HomeScreenState.Plant> = listOf(
         requiredWaterAmount = "3 L",
     ),
     HomeScreenState.Plant(
+        id = 5,
         name = "Succulents Mix",
         placeType = "Out door",
         imageResource = R.drawable.succulents_mix_2,
@@ -47,6 +52,7 @@ private val allPlants: List<HomeScreenState.Plant> = listOf(
         requiredWaterAmount = "3 L",
     ),
     HomeScreenState.Plant(
+        id = 6,
         name = "Monstera",
         placeType = "In door",
         imageResource = R.drawable.monstera,

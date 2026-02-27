@@ -1,7 +1,8 @@
 package net.thechance.tcos.designsystem.component.selectable
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,9 +20,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.thechance.tcos.designsystem.theme.TCOSTheme
 import net.thechance.tcos.designsystem.theme.Theme
@@ -39,37 +41,46 @@ fun ToggleButton(
     containerUnToggledColor: Color = Theme.color.primaryVariant,
     containerDisableColor: Color = Theme.color.disable
 ){
-    val toggleAlignment = if (isToggled) Alignment.CenterEnd else Alignment.CenterStart
+    val toggleOffset by animateDpAsState(
+        targetValue = if (isToggled) 20.dp else 0.dp
+    )
 
-    val thumbColor = if (!isEnabled) {
-        thumbDisableColor
-    } else if (isToggled){
-        thumbToggledColor
-    } else {
-        thumbUnToggledColor
-    }
+    val thumbColor by animateColorAsState(
+        targetValue = if (!isEnabled) {
+            thumbDisableColor
+        } else if (isToggled){
+            thumbToggledColor
+        } else {
+            thumbUnToggledColor
+        }
+    )
 
-    val containerColor = if (!isEnabled) {
-        containerDisableColor
-    } else if (isToggled){
-        containerToggledColor
-    } else {
-        containerUnToggledColor
-    }
+    val containerColor by animateColorAsState(
+        targetValue = if (!isEnabled) {
+            containerDisableColor
+        } else if (isToggled){
+            containerToggledColor
+        } else {
+            containerUnToggledColor
+        }
+    )
 
     Box(
         modifier = modifier.width(Theme.size.large)
             .height(Theme.size.small)
             .clip(Theme.corners.xxLarge)
-            .background(containerColor)
+            .drawBehind{ drawRect(containerColor) }
             .clickable(isEnabled) { onClick() }
             .padding(Theme.space.small)
     ){
         Box(
             modifier = Modifier.size(Theme.size.tiny)
+                .graphicsLayer {
+                    translationX = toggleOffset.toPx()
+                }
                 .clip(Theme.corners.fullRounded)
-                .background(thumbColor)
-                .align(toggleAlignment)
+                .drawBehind{ drawRect(thumbColor) }
+
         )
     }
 }

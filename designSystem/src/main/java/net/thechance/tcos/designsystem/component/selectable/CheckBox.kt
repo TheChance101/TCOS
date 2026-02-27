@@ -1,8 +1,7 @@
 package net.thechance.tcos.designsystem.component.selectable
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -14,7 +13,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -31,29 +34,36 @@ fun CheckBox(
     isEnabled: Boolean = true,
     colors: CheckBoxColors = defaultCheckBoxColors()
 ){
-    val borderColor = if (!isEnabled) {
-        colors.borderDisabled
-    } else if (status != CheckBoxStatus.UN_CHECKED) {
-        colors.borderChecked
-    } else {
-        colors.borderUnChecked
-    }
 
-    val containerColor = if (!isEnabled) {
-        colors.containerDisabled
-    } else if (status != CheckBoxStatus.UN_CHECKED) {
-        colors.containerChecked
-    } else {
-        colors.containerUnChecked
-    }
+    val borderColor by animateColorAsState(
+        targetValue = if (!isEnabled) {
+            colors.borderDisabled
+        } else if (status != CheckBoxStatus.UN_CHECKED) {
+            colors.borderChecked
+        } else {
+            colors.borderUnChecked
+        }
+    )
 
-    val iconColor = if (!isEnabled) {
-        colors.iconDisabled
-    } else if (status != CheckBoxStatus.UN_CHECKED) {
-        colors.iconChecked
-    } else {
-        colors.iconUnChecked
-    }
+    val containerColor by animateColorAsState(
+        targetValue = if (!isEnabled) {
+            colors.containerDisabled
+        } else if (status != CheckBoxStatus.UN_CHECKED) {
+            colors.containerChecked
+        } else {
+            colors.containerUnChecked
+        }
+    )
+
+    val iconColor by animateColorAsState(
+        targetValue = if (!isEnabled) {
+            colors.iconDisabled
+        } else if (status != CheckBoxStatus.UN_CHECKED) {
+            colors.iconChecked
+        } else {
+            colors.iconUnChecked
+        }
+    )
 
     val icon: ImageVector? = when(status){
         CheckBoxStatus.CHECKED -> CheckMark
@@ -64,12 +74,14 @@ fun CheckBox(
     Box(
         modifier = modifier.size(Theme.size.tiny)
             .clip(Theme.corners.small)
-            .background(containerColor)
-            .border(
-                width = 1.dp,
-                shape = Theme.corners.small,
-                color = borderColor
-            )
+            .drawBehind{
+                drawRect(containerColor)
+                drawRoundRect(
+                    color = borderColor,
+                    cornerRadius = CornerRadius(4.dp.toPx()),
+                    style = Stroke(width = 1.dp.toPx())
+                )
+            }
             .clickable(enabled = isEnabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ){
@@ -77,8 +89,8 @@ fun CheckBox(
             Image(
                 imageVector = icon,
                 contentDescription = "${status.name} icon",
-                colorFilter = ColorFilter.tint(iconColor),
                 modifier = Modifier.size(Theme.size.mini)
+                    .graphicsLayer { colorFilter = ColorFilter.tint(iconColor) }
             )
         }
 

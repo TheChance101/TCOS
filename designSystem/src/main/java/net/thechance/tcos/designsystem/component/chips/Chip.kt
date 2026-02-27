@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -72,17 +73,20 @@ fun Chip(
     ) {
         BasicText(
             text = caption,
-            style = Theme.typography.label.copy(
-                color = textAndIconColor
-            )
+            style = Theme.typography.label,
+            modifier = Modifier.graphicsLayer {
+                colorFilter = ColorFilter.tint(textAndIconColor)
+            }
         )
         icon?.let {
             Image(
                 painter = it,
                 contentDescription = "button icon",
-                colorFilter = ColorFilter.tint(textAndIconColor),
                 modifier = Modifier
                     .padding(start = Theme.space.medium).size(Theme.size.tiny)
+                    .graphicsLayer {
+                        colorFilter = ColorFilter.tint(textAndIconColor)
+                    }
             )
         }
     }
